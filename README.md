@@ -1,11 +1,10 @@
-# Sachin Chauhan — Dog index Website
+# Sachin Chauhan — Dog Breeding Website
 
-Static website for **Sachin Chauhan**'s home-raised dog index program, focused on parent dog profiles, home-raising standards, upcoming litters, and direct puppy inquiries (no e-commerce shop or cart).
+Static website for **Sachin Chauhan**'s home-raised dog breeding program, focused on parent dog profiles, home-raising standards, upcoming litters, and direct puppy inquiries (no e-commerce shop or cart).
 
 ## Live Preview (GitHub Pages)
 
-- **Site root:** https://turtlestrades.github.io/tatina-index/
-- **Direct page:** https://turtlestrades.github.io/tatina-index/index.html
+- **Live site:** https://turtlestrades.github.io/tatina-breeding/
 
 Every push to `main` automatically redeploys via GitHub Pages.
 
@@ -13,7 +12,7 @@ Every push to `main` automatically redeploys via GitHub Pages.
 
 ```text
 .
-├── index.html           # Root redirect to ./index.html for GitHub Pages
+├── index.html           # Main standalone website (HTML, CSS, and JS)
 └── images/              # Local dog and lifestyle photography
     ├── hero-dog.jpg
     ├── lifestyle-pair-1.jpg
