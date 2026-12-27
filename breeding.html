@@ -3,26 +3,39 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETS — Peptide Wellness for Dogs</title>
+    <meta name="description" content="Sachin Chauhan — Responsible, home-raised dog breeding focused on calm temperament, early family socialization, and thoughtful puppy placement.">
+    <title>Sachin Chauhan — Home-Raised Dog Breeding</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
       :root {
         --bg-white: #ffffff;
-        --bg-lavender: #f7f5ff;
-        --bg-hero-hold: #f2f0ff;
-        --ink: #426e99;
+        --bg-lavender: #f4f3fe;
+        --bg-hero-ground: #d6e4f6;
+        --ink: #1a3754;
+        --ink-muted: #385a7c;
         --accent-pill: #96b6f5;
-        --accent-pill-hover: #a5c1f7;
+        --accent-pill-hover: #7ea6f2;
         --accent-panel: #93b5f4;
-        --accent-wellness: #95b6f5;
-        --card-lavender: #e8e7fb;
-        --hold-longevity: #b9c8df;
-        --hold-purity: #aecbea;
-        --hold-vet: #c0cbd3;
-        --margin-x: 4.7%;
+        --card-surface: #f1f4fd;
+        --border-subtle: rgba(26, 55, 84, 0.16);
+        --border-input: #527394;
+        --hold-photo: #cddbf0;
+        --error-ink: #9e1c24;
+        --error-bg: #fdf2f3;
+        --error-border: #c53030;
+        --success-ink: #174f38;
+        --success-bg: #edf7f2;
+        --success-border: #257a55;
+        --radius-frame: 16px;
+        --radius-panel: 24px;
+        --radius-pill: 999px;
+        --margin-x: clamp(20px, 4.7vw, 72px);
+        --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       }
+
       *,
       *::before,
       *::after {
@@ -30,758 +43,1149 @@
         margin: 0;
         padding: 0;
       }
+
       html {
         scroll-behavior: smooth;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        scrollbar-color: var(--accent-pill) var(--bg-lavender);
+        scrollbar-width: thin;
       }
+
       body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: var(--font-body);
         font-weight: 400;
+        font-size: 1.0625rem;
+        line-height: 1.55;
         color: var(--ink);
         background-color: var(--bg-white);
-        overflow-x: hidden;
+        overflow-x: clip;
+        caret-color: var(--ink);
+        accent-color: var(--ink);
       }
+
+      ::selection {
+        background-color: var(--accent-pill);
+        color: #10253a;
+      }
+
       img {
         display: block;
         max-width: 100%;
+        height: auto;
       }
+
       a {
         color: inherit;
         text-decoration: none;
+        text-underline-offset: 0.22em;
       }
+
       button {
-        font-family: inherit;
+        font: inherit;
         border: none;
         background: none;
         cursor: pointer;
         color: inherit;
       }
-      /* Pill Buttons */
+
+      :where(a:any-link, button, input, select, textarea, [tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      /* Visually hidden utility (accessible to screen readers; visible on focus for skip links) */
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link:focus-visible {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 1000;
+        background-color: var(--ink);
+        color: #ffffff;
+        padding: 12px 20px;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        outline: 3px solid var(--accent-pill);
+        outline-offset: 2px;
+      }
+
+      /* Layout Container */
+      .container {
+        width: 100%;
+        max-width: 1440px;
+        margin-inline: auto;
+        padding-inline: var(--margin-x);
+      }
+
+      /* Buttons */
       .pill-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 8px;
+        min-height: 44px;
         background-color: var(--accent-pill);
         color: var(--ink);
-        font-size: 16px;
-        line-height: 19px;
-        font-weight: 400;
+        font-family: var(--font-body);
+        font-size: 0.975rem;
+        line-height: 1.2;
+        font-weight: 600;
         padding: 11px 24px;
-        border-radius: 40px;
+        border-radius: var(--radius-pill);
         transition: background-color 180ms ease, transform 120ms ease;
         white-space: nowrap;
       }
+
       .pill-btn:hover {
         background-color: var(--accent-pill-hover);
       }
+
       .pill-btn:active {
         transform: scale(0.98);
       }
-      .pill-btn--hero {
-        background-color: var(--accent-panel);
+
+      .pill-btn--primary {
+        background-color: var(--ink);
+        color: #ffffff;
+        padding: 13px 28px;
+        min-height: 48px;
       }
+
+      .pill-btn--primary:hover {
+        background-color: #254b70;
+      }
+
       .pill-btn--header {
         padding: 9px 22px;
-        height: 38px;
+        min-height: 40px;
       }
+
       .pill-btn--white {
         background-color: #ffffff;
         color: var(--ink);
-        padding: 10px 20px;
+        padding: 12px 26px;
+        min-height: 46px;
       }
+
       .pill-btn--white:hover {
-        background-color: #f2f5fc;
+        background-color: #edf2fc;
       }
-      .pill-btn--subscribe {
-        padding: 13px 28px;
-        height: 50px;
+
+      .pill-btn--secondary {
+        background-color: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--border-input);
+        padding: 10px 22px;
       }
-      /* Nav & Footer Link Underline */
+
+      .pill-btn--secondary:hover {
+        background-color: var(--card-surface);
+      }
+
+      /* Underlined Editorial Links */
       .link-underline {
         position: relative;
-        display: inline-block;
-        font-size: 16px;
-        line-height: 19px;
-        font-weight: 400;
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        font-size: 0.975rem;
+        line-height: 1.25;
+        font-weight: 500;
         color: var(--ink);
       }
+
       .link-underline::after {
         content: '';
         position: absolute;
         left: 0;
-        bottom: -2px;
-        width: 100%;
-        height: 1px;
+        right: 0;
+        bottom: 6px;
+        height: 1.5px;
         background-color: var(--ink);
         transform: scaleX(0);
         transform-origin: left center;
-        transition: transform 200ms ease;
+        transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .link-underline:hover::after {
+
+      .link-underline:hover::after,
+      .link-underline:focus-visible::after {
         transform: scaleX(1);
       }
+
       /* Header */
       .site-header {
-        height: 61px;
-        background-color: var(--bg-white);
-        padding: 0 5%;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(26, 55, 84, 0.08);
+      }
+
+      .header-inner {
+        height: 68px;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 24px;
       }
+
       .wordmark {
-        font-size: 24px;
-        line-height: 28px;
+        font-family: var(--font-display);
+        font-size: clamp(1.15rem, 2vw, 1.4rem);
+        line-height: 1.1;
         font-weight: 700;
-        letter-spacing: -1px;
+        letter-spacing: -0.03em;
         color: var(--ink);
+        padding-block: 6px;
+        white-space: nowrap;
       }
+
       .header-nav {
         display: flex;
         align-items: center;
-        gap: 30px;
       }
+
+      .nav-list {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-pill);
+        color: var(--ink);
+        transition: background-color 150ms ease;
+      }
+
+      .menu-toggle:hover {
+        background-color: var(--bg-lavender);
+      }
+
+      .mobile-nav {
+        display: none;
+        background-color: var(--bg-white);
+        border-top: 1px solid var(--border-subtle);
+        padding: 16px var(--margin-x) 24px;
+      }
+
+      .mobile-nav[data-open="true"] {
+        display: block;
+      }
+
+      .mobile-nav-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-nav-list a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        font-size: 1.0625rem;
+        font-weight: 500;
+        color: var(--ink);
+        border-bottom: 1px solid rgba(26, 55, 84, 0.08);
+      }
+
+      .mobile-nav-list li:last-child a {
+        border-bottom: none;
+        margin-top: 12px;
+      }
+
       /* Hero */
       .hero {
         position: relative;
         width: 100%;
-        height: 750px;
-        background-color: var(--bg-hero-hold);
+        min-height: clamp(560px, 76vh, 740px);
+        background-color: var(--bg-hero-ground);
         overflow: hidden;
+        display: flex;
+        align-items: center;
       }
+
+      .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
       .hero-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center;
-        transform: scale(1.04);
-        animation: heroPhotoSettle 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        will-change: transform;
+        object-position: 68% center;
       }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-img {
+          animation: heroPhotoSettle 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+      }
+
       @keyframes heroPhotoSettle {
         from {
-          transform: scale(1.04);
+          transform: scale(1.03);
         }
         to {
           transform: scale(1);
         }
       }
-      .hero-word {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none;
-        user-select: none;
+
+      .hero-content {
+        position: relative;
         z-index: 2;
+        width: 100%;
+        padding-block: clamp(48px, 8vh, 88px);
       }
-      .hero-word-text {
-        font-size: clamp(88px, 24.03vw, 346px);
-        line-height: 1;
-        font-weight: 400;
-        letter-spacing: -12px;
-        color: #ffffff;
-        white-space: nowrap;
-        opacity: 0;
-        animation: wellnessFadeIn 800ms cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
-        will-change: transform, opacity;
+
+      .hero-copy-block {
+        max-width: 530px;
       }
-      @keyframes wellnessFadeIn {
-        from {
-          opacity: 0;
-          letter-spacing: -8px;
-        }
-        to {
-          opacity: 1;
-          letter-spacing: -12px;
-        }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 4.9vw, 4.5rem);
+        line-height: 1.04;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        text-wrap: balance;
       }
-      .hero-cta {
-        position: absolute;
-        right: 50px;
-        bottom: 48px;
-        z-index: 3;
-        display: flex;
-        align-items: center;
-        gap: 22px;
-        opacity: 0;
-        animation: heroCtaFade 400ms ease 700ms forwards;
-      }
-      @keyframes heroCtaFade {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      .hero-caption {
-        font-size: 16px;
-        line-height: 19px;
-        font-weight: 400;
+
+      .hero-lead {
+        margin-top: 22px;
+        max-width: 44ch;
+        font-size: clamp(1.0625rem, 1.35vw, 1.2rem);
+        line-height: 1.5;
         color: var(--ink);
       }
-      /* Shared Container */
-      .container {
-        width: 100%;
-        padding-left: var(--margin-x);
-        padding-right: var(--margin-x);
+
+      .hero-actions {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 24px;
       }
-      /* Photo Frames with Hover Zoom */
+
+      /* Shared Section Headings */
+      .section-heading {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+        line-height: 1.08;
+        font-weight: 500;
+        letter-spacing: -0.028em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .section-lead {
+        max-width: 48ch;
+        font-size: 1.125rem;
+        line-height: 1.55;
+        color: var(--ink-muted);
+      }
+
+      /* Photo Frames */
       .photo-frame {
         overflow: hidden;
-        border-radius: 17px;
-        background-color: var(--hold-longevity);
+        border-radius: var(--radius-frame);
+        background-color: var(--hold-photo);
       }
-      .photo-frame--purity {
-        background-color: var(--hold-purity);
-      }
-      .photo-frame--vet {
-        background-color: var(--hold-vet);
-      }
+
       .photo-frame img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 250ms ease, filter 250ms ease;
+        transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
       }
+
       .photo-frame:hover img {
         transform: scale(1.02);
-        filter: brightness(1.03);
       }
+
       /* Lifestyle Pair */
       .lifestyle-pair {
         background-color: var(--bg-white);
-        padding-top: 19px;
+        padding-top: 20px;
       }
+
       .photo-pair-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 19px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
       }
+
       .lifestyle-pair .photo-frame {
-        height: 730px;
+        aspect-ratio: 4 / 4.6;
       }
-      /* Reveal animations for lifestyle pair */
-      .reveal-wipe {
-        clip-path: inset(0 0 0 0);
+
+      /* Native Scroll-Driven Entry Reveal (with JS/IO progressive fallback) */
+      @media (prefers-reduced-motion: no-preference) {
+        @supports ((animation-timeline: view()) and (animation-range: entry)) {
+          @keyframes frameRise {
+            from {
+              opacity: 0.72;
+              transform: translateY(22px) scale(0.985);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0) scale(1);
+            }
+          }
+
+          .scroll-reveal {
+            animation: frameRise auto linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 35%;
+          }
+        }
       }
-      .js-ready .reveal-wipe {
-        clip-path: inset(100% 0 0 0);
-        transition: clip-path 800ms cubic-bezier(0.16, 1, 0.3, 1);
+
+      .js-io-fallback .scroll-reveal {
+        opacity: 0.75;
+        transform: translateY(18px);
+        transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
       }
-      .js-ready .reveal-wipe.is-visible {
-        clip-path: inset(0 0 0 0);
-      }
-      .js-ready .reveal-wipe--delay {
-        transition-delay: 120ms;
-      }
-      /* Longevity Essentials */
-      .longevity-section {
-        background-color: var(--bg-white);
-        padding-top: 110px;
-        padding-bottom: 130px;
-      }
-      .longevity-header {
-        display: grid;
-        grid-template-columns: 1fr 1.15fr;
-        gap: 150px;
-        align-items: end;
-      }
-      .section-heading {
-        font-size: 52px;
-        line-height: 55px;
-        font-weight: 400;
-        letter-spacing: -1.4px;
-        color: var(--ink);
-      }
-      .longevity-copy {
-        max-width: 470px;
-        font-size: 18px;
-        line-height: 23px;
-        font-weight: 400;
-        color: var(--ink);
-      }
-      .product-panel {
-        margin-top: 75px;
-        background-color: var(--accent-panel);
-        border-radius: 28px;
-        min-height: 520px;
-        padding: 65px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 95px;
-        align-items: center;
-      }
-      .js-ready .product-panel {
-        transform: scale(0.98);
-        transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .js-ready .product-panel.is-visible {
-        transform: scale(1);
-      }
-      .product-item {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-      }
-      .product-item--right {
-        padding-left: 20px;
-      }
-      .pouch-card {
-        width: 290px;
-        height: 390px;
-        flex-shrink: 0;
-        border-radius: 26px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 32px;
-      }
-      .pouch-card--lavender {
-        background-color: var(--card-lavender);
-      }
-      .pouch-card--panel {
-        background-color: transparent;
-        padding: 0;
-      }
-      .pouch-img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-      .js-ready .pouch-rise {
-        transform: translateY(12px);
-        transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .js-ready .product-panel.is-visible .pouch-rise {
+
+      .js-io-fallback .scroll-reveal.is-visible {
+        opacity: 1;
         transform: translateY(0);
       }
-      .js-ready .product-panel.is-visible .pouch-rise--delay {
-        transition-delay: 100ms;
+
+      /* Our Dogs & Program */
+      .dogs-section {
+        background-color: var(--bg-white);
+        padding-top: clamp(76px, 9vw, 120px);
+        padding-bottom: clamp(80px, 9.5vw, 128px);
       }
-      .product-info {
-        max-width: 220px;
+
+      .section-header-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: clamp(24px, 6vw, 96px);
+        align-items: end;
       }
-      .product-name {
-        font-size: 25px;
-        line-height: 29px;
-        font-weight: 400;
-        letter-spacing: -0.7px;
-        color: var(--ink);
+
+      .program-panel {
+        margin-top: clamp(40px, 5vw, 64px);
+        background-color: var(--accent-panel);
+        border-radius: var(--radius-panel);
+        padding: clamp(24px, 4.5vw, 56px);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(24px, 4vw, 52px);
+        align-items: stretch;
       }
-      .product-price {
-        margin-top: 15px;
-        font-size: 16px;
-        line-height: 19px;
-        font-weight: 400;
-        color: var(--ink);
+
+      .dog-profile {
+        background-color: var(--card-surface);
+        border-radius: var(--radius-frame);
+        padding: clamp(18px, 2.2vw, 28px);
+        display: grid;
+        grid-template-columns: minmax(150px, 44%) minmax(0, 1fr);
+        gap: clamp(18px, 2.4vw, 28px);
+        align-items: center;
       }
-      .product-desc {
-        margin-top: 15px;
-        font-size: 18px;
-        line-height: 23px;
-        font-weight: 400;
-        color: var(--ink);
+
+      .dog-portrait {
+        aspect-ratio: 3 / 4;
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: var(--hold-photo);
       }
-      /* How it Works Band */
-      .how-it-works {
-        background-color: var(--bg-lavender);
-        padding-top: 110px;
-        padding-bottom: 220px;
-      }
-      .how-photo-wrap {
-        margin-top: 75px;
-        height: 725px;
-        position: relative;
-      }
-      .how-photo-wrap img {
-        height: 112%;
+
+      .dog-portrait img {
         width: 100%;
+        height: 100%;
         object-fit: cover;
-        will-change: transform;
+        object-position: center 20%;
+        transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      /* Community Pair straddling lavender and white */
+
+      .dog-profile:hover .dog-portrait img {
+        transform: scale(1.03);
+      }
+
+      .dog-info {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .dog-role {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .dog-name {
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 2vw, 1.65rem);
+        line-height: 1.18;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .dog-breed {
+        font-size: 0.975rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .dog-desc {
+        font-size: 0.975rem;
+        line-height: 1.5;
+        color: var(--ink-muted);
+      }
+
+      .dog-meta {
+        margin-top: 6px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.875rem;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Breeding Standards Band */
+      .standards-section {
+        background-color: var(--bg-lavender);
+        padding-top: clamp(76px, 9vw, 116px);
+        padding-bottom: clamp(140px, 14vw, 220px);
+      }
+
+      .standards-photo-wrap {
+        margin-top: clamp(36px, 4.5vw, 56px);
+        aspect-ratio: 16 / 9;
+        max-height: 680px;
+        width: 100%;
+      }
+
+      .standards-photo-wrap img {
+        object-position: center 45%;
+      }
+
+      .standards-list {
+        list-style: none;
+        margin-top: clamp(40px, 5vw, 64px);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(24px, 4vw, 48px);
+      }
+
+      .standard-item {
+        padding-top: 20px;
+        border-top: 1.5px solid var(--border-subtle);
+      }
+
+      .standard-title {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        line-height: 1.25;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .standard-body {
+        margin-top: 10px;
+        font-size: 1rem;
+        line-height: 1.55;
+        color: var(--ink-muted);
+      }
+
+      /* Community Photo Pair straddling lavender and white */
       .community-pair {
         background-color: var(--bg-white);
-        margin-top: -110px;
+        margin-top: clamp(-84px, -7.5vw, -110px);
         position: relative;
         z-index: 2;
       }
+
       .community-pair .photo-frame {
-        height: 720px;
+        aspect-ratio: 4 / 4.6;
       }
-      /* Our Mission */
-      .mission-section {
+
+      /* Upcoming Litters & Waitlist */
+      .litters-section {
         background-color: var(--bg-white);
-        padding-top: 120px;
-        padding-bottom: 120px;
+        padding-top: clamp(80px, 9.5vw, 124px);
+        padding-bottom: clamp(84px, 9.5vw, 128px);
       }
-      .research-card {
-        margin-top: 75px;
-        min-height: 375px;
-        border-radius: 26px;
-        background: linear-gradient(145deg, #456e98 0%, #95b6f7 100%);
-        padding: 65px;
+
+      .litter-schedule {
+        list-style: none;
+        margin-top: clamp(36px, 4.5vw, 52px);
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .litter-row {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) minmax(200px, 1.4fr) auto;
+        gap: 16px 32px;
+        align-items: center;
+        padding-block: 24px;
+        border-bottom: 1px solid var(--border-subtle);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .litter-season {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .litter-pairing {
+        font-size: 1.025rem;
+        color: var(--ink-muted);
+      }
+
+      .status-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        background-color: var(--card-surface);
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .waitlist-card {
+        margin-top: clamp(44px, 5vw, 64px);
+        border-radius: var(--radius-panel);
+        background: linear-gradient(145deg, #1a3b5c 0%, #2d5a88 55%, #406ea3 100%);
+        padding: clamp(32px, 5vw, 60px);
+        color: #ffffff;
+      }
+
+      .waitlist-card :where(a:any-link, button):focus-visible {
+        outline-color: #ffffff;
+      }
+
+      .waitlist-card-header {
         display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 40px;
-        color: #ffffff;
-      }
-      .research-heading {
-        font-size: 38px;
-        line-height: 40px;
-        font-weight: 400;
-        letter-spacing: -1px;
-        color: #ffffff;
-      }
-      .research-lead {
-        margin-top: 20px;
-        max-width: 510px;
-        font-size: 15px;
-        line-height: 19.5px;
-        font-weight: 400;
-        color: #ffffff;
-      }
-      .research-bottom {
-        display: flex;
+        flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 40px;
+        gap: 20px 40px;
       }
-      .research-body {
-        max-width: 480px;
-        font-size: 15px;
-        line-height: 19.5px;
-        font-weight: 400;
+
+      .waitlist-heading {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        line-height: 1.12;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+        text-wrap: balance;
+      }
+
+      .waitlist-intro {
+        max-width: 48ch;
+        font-size: 1.05rem;
+        line-height: 1.55;
+        color: #e6effa;
+      }
+
+      .process-steps {
+        list-style: none;
+        counter-reset: step;
+        margin-top: clamp(32px, 4vw, 48px);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(20px, 3vw, 36px);
+      }
+
+      .process-step {
+        counter-increment: step;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.28);
+      }
+
+      .process-step-title {
+        font-family: var(--font-display);
+        font-size: 1.18rem;
+        line-height: 1.3;
+        font-weight: 600;
         color: #ffffff;
       }
-      .research-cta {
-        margin-top: 25px;
+
+      .process-step-title::before {
+        content: counter(step) '. ';
+        font-variant-numeric: tabular-nums;
+        color: #c5dbf8;
       }
-      .research-press {
-        text-align: right;
+
+      .process-step-desc {
+        margin-top: 8px;
+        font-size: 0.975rem;
+        line-height: 1.55;
+        color: #e6effa;
+      }
+
+      .waitlist-cta {
+        margin-top: clamp(28px, 3.5vw, 40px);
+      }
+
+      /* Contact & Puppy Inquiry Section */
+      .contact-section {
+        background-color: var(--bg-lavender);
+        padding-top: clamp(76px, 9vw, 116px);
+        padding-bottom: clamp(64px, 7vw, 92px);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(36px, 6vw, 84px);
+        align-items: start;
+      }
+
+      .contact-intro {
+        margin-top: 20px;
+        max-width: 44ch;
+        font-size: 1.1rem;
+        line-height: 1.55;
+        color: var(--ink-muted);
+      }
+
+      .contact-list {
+        margin-top: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .contact-row {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+
+      .contact-icon {
+        width: 22px;
+        height: 22px;
+        margin-top: 2px;
+        color: var(--ink);
         flex-shrink: 0;
       }
-      .press-label {
-        font-size: 14px;
-        line-height: 17px;
-        font-weight: 400;
-        color: #ffffff;
+
+      .contact-row dt {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink-muted);
       }
-      .press-name {
-        margin-top: 8px;
-        font-size: 26px;
-        line-height: 30px;
-        font-weight: 400;
-        color: #ffffff;
+
+      .contact-row dd {
+        margin-top: 2px;
+        font-size: 1.0625rem;
+        font-weight: 500;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
       }
-      /* Veterinarians */
-      .vets-section {
+
+      .contact-row dd a {
+        text-decoration: underline;
+        text-decoration-color: rgba(26, 55, 84, 0.35);
+      }
+
+      .contact-row dd a:hover {
+        text-decoration-color: var(--ink);
+      }
+
+      .placeholder-note {
+        margin-top: 28px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background-color: rgba(255, 255, 255, 0.72);
+        border: 1px solid var(--border-subtle);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--ink-muted);
+      }
+
+      /* Inquiry Form */
+      .inquiry-surface {
         background-color: var(--bg-white);
-        padding-top: 19px;
-        padding-bottom: 120px;
+        border-radius: var(--radius-panel);
+        border: 1px solid var(--border-subtle);
+        padding: clamp(24px, 4vw, 44px);
       }
-      .vets-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 19px;
-      }
-      .vet-card .photo-frame {
-        height: 420px;
-      }
-      .vet-name {
-        margin-top: 20px;
-        font-size: 30px;
-        line-height: 34px;
-        font-weight: 400;
-        letter-spacing: -0.8px;
+
+      .inquiry-form-heading {
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        line-height: 1.2;
+        font-weight: 600;
+        letter-spacing: -0.02em;
         color: var(--ink);
       }
-      .vet-role {
-        margin-top: 10px;
-        font-size: 16px;
-        line-height: 19px;
-        font-weight: 400;
+
+      .inquiry-form-note {
+        margin-top: 6px;
+        font-size: 0.95rem;
+        color: var(--ink-muted);
+      }
+
+      .inquiry-form {
+        margin-top: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field label,
+      .field-legend {
+        font-size: 0.95rem;
+        font-weight: 600;
         color: var(--ink);
       }
-      /* Tested for Purity */
-      .purity-section {
-        background-color: var(--bg-lavender);
-        padding-top: 110px;
-        padding-bottom: 110px;
+
+      .required-mark {
+        color: var(--error-ink);
+        margin-inline-start: 2px;
       }
-      .purity-copy {
-        margin-top: 35px;
-        max-width: 540px;
-        font-size: 18px;
-        line-height: 23px;
-        font-weight: 400;
+
+      .field-hint {
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      .field input[type="text"],
+      .field input[type="email"],
+      .field input[type="tel"],
+      .field textarea {
+        width: 100%;
+        font: inherit;
+        font-size: max(1rem, 1em);
+        color: var(--ink);
+        background-color: var(--bg-white);
+        border: 1.5px solid var(--border-input);
+        border-radius: 12px;
+        padding: 12px 15px;
+        min-height: 48px;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .field textarea {
+        min-height: 124px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .field input::placeholder,
+      .field textarea::placeholder {
+        color: var(--ink-muted);
+        opacity: 0.85;
+      }
+
+      /* Radio fieldset for timing selection */
+      .timing-fieldset {
+        border: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1.5px solid var(--border-subtle);
+        background-color: var(--bg-white);
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .radio-option:has(input:checked) {
+        border-color: var(--ink);
+        background-color: var(--card-surface);
+      }
+
+      .radio-option input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .radio-option label {
+        font-weight: 500;
+        cursor: pointer;
+        flex: 1;
+      }
+
+      /* Validation States (:user-invalid + fallback via :is()) */
+      .error-msg {
+        display: none;
+        align-items: flex-start;
+        gap: 6px;
+        color: var(--error-ink);
+        font-size: 0.875rem;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+
+      .error-msg svg {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      .field :is(input:user-invalid, textarea:user-invalid, .user-invalid-fallback) {
+        border-color: var(--error-border);
+        background-color: var(--error-bg);
+      }
+
+      .field :is(input:user-invalid, textarea:user-invalid, .user-invalid-fallback) + .error-msg {
+        display: flex;
+      }
+
+      .field :is(input:user-valid, textarea:user-valid, .user-valid-fallback) {
+        border-color: var(--success-border);
+      }
+
+      .form-submit-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin-top: 4px;
+      }
+
+      /* Confirmation state */
+      .inquiry-confirmation {
+        margin-top: 24px;
+        padding: 22px;
+        border-radius: 14px;
+        background-color: var(--success-bg);
+        border: 1.5px solid var(--success-border);
+        color: var(--success-ink);
+      }
+
+      .inquiry-confirmation[hidden] {
+        display: none;
+      }
+
+      .confirmation-title {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--success-ink);
+      }
+
+      .confirmation-body {
+        margin-top: 8px;
+        font-size: 0.95rem;
+        line-height: 1.55;
         color: var(--ink);
       }
-      .purity-photo-wrap {
-        margin-top: 75px;
-        height: 725px;
+
+      .confirmation-actions {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
       }
-      .js-ready .purity-settle img {
-        transform: scale(1.03);
-        transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 250ms ease;
-      }
-      .js-ready .purity-settle.is-visible img {
-        transform: scale(1);
-      }
-      .js-ready .purity-settle.is-visible:hover img {
-        transform: scale(1.02);
-      }
+
       /* Footer */
       .site-footer {
         background-color: var(--bg-lavender);
-        padding-top: 105px;
-        padding-bottom: 50px;
-        text-align: center;
+        padding-bottom: 48px;
       }
-      .footer-call {
-        max-width: 550px;
-        margin: 0 auto;
-        font-size: 52px;
-        line-height: 55px;
-        font-weight: 400;
-        letter-spacing: -1.4px;
-        color: var(--ink);
-      }
-      .footer-sub {
-        margin-top: 25px;
-        font-size: 18px;
-        line-height: 23px;
-        font-weight: 400;
-        color: var(--ink);
-      }
-      .footer-signup {
-        margin: 150px 10% 0;
-        text-align: left;
-      }
-      .signup-label {
-        font-size: 18px;
-        line-height: 23px;
-        font-weight: 400;
-        color: var(--ink);
-      }
-      .signup-form {
-        margin-top: 30px;
+
+      .footer-inner {
+        padding-top: 32px;
+        border-top: 1px solid var(--border-subtle);
         display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .email-input {
-        flex: 1;
-        height: 50px;
-        background-color: var(--accent-pill);
-        color: var(--ink);
-        border: none;
-        border-radius: 40px;
-        padding: 15px 22px;
-        font-family: inherit;
-        font-size: 16px;
-        line-height: 19px;
-        font-weight: 400;
-        outline: none;
-        transition: box-shadow 150ms ease;
-      }
-      .email-input::placeholder {
-        color: var(--ink);
-        opacity: 0.85;
-      }
-      .email-input:focus {
-        box-shadow: 0 0 0 3px var(--accent-pill);
-      }
-      .footer-links {
-        margin-top: 100px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         flex-wrap: wrap;
-        gap: 45px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px 36px;
       }
+
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 32px;
+      }
+
       .footer-copy {
-        margin-top: 40px;
-        font-size: 16px;
-        line-height: 19px;
-        font-weight: 400;
-        color: var(--ink);
+        font-size: 0.925rem;
+        color: var(--ink-muted);
       }
-      /* Responsive: ~1100px */
-      @media (max-width: 1200px) {
-        .product-panel {
-          padding: 48px;
-          gap: 48px;
-        }
-        .product-item--right {
-          padding-left: 0;
-        }
-        .pouch-card {
-          width: 220px;
-          height: 300px;
-          padding: 20px;
-        }
-        .longevity-header {
-          gap: 60px;
+
+      /* Coarse pointers: larger comfortable touch targets */
+      @media (pointer: coarse) {
+        .field input[type="text"],
+        .field input[type="email"],
+        .field input[type="tel"],
+        .pill-btn--primary {
+          min-height: 52px;
         }
       }
-      /* Responsive: 800px and below */
-      @media (max-width: 800px) {
-        .nav-about {
+
+      /* Responsive: <= 1120px */
+      @media (max-width: 1120px) {
+        .program-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .dog-profile {
+          grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+        }
+
+        .standards-list,
+        .process-steps {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Responsive: <= 820px */
+      @media (max-width: 820px) {
+        .header-nav {
           display: none;
         }
-        .wordmark {
-          font-size: 20px;
-          line-height: 24px;
+
+        .menu-toggle {
+          display: inline-flex;
         }
-        .pill-btn,
-        .pill-btn--header,
-        .pill-btn--hero,
-        .pill-btn--white,
-        .pill-btn--subscribe {
-          font-size: 13px;
-          line-height: 16px;
-        }
+
         .hero {
-          height: 530px;
+          min-height: auto;
+          flex-direction: column-reverse;
+          align-items: stretch;
         }
-        .hero-word-text {
-          letter-spacing: -4px;
+
+        .hero-media {
+          position: relative;
+          inset: auto;
+          aspect-ratio: 4 / 3;
+          width: 100%;
         }
-        .hero-cta {
-          right: 24px;
-          bottom: 28px;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 12px;
+
+        .hero-img {
+          object-position: 62% 20%;
         }
-        .hero-caption {
-          font-size: 14px;
-          line-height: 18px;
+
+        .hero-content {
+          padding-top: 36px;
+          padding-bottom: 32px;
         }
+
+        .hero-copy-block {
+          max-width: 100%;
+        }
+
+        .section-header-split {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
         .photo-pair-grid {
           gap: 12px;
         }
-        .photo-frame {
-          border-radius: 10px;
-        }
-        .lifestyle-pair .photo-frame,
-        .community-pair .photo-frame {
-          height: 440px;
-        }
-        .section-heading {
-          font-size: 36px;
-          line-height: 40px;
-          letter-spacing: -1px;
-        }
-        .longevity-section {
-          padding-top: 72px;
-          padding-bottom: 80px;
-        }
-        .longevity-header {
+
+        .litter-row {
           grid-template-columns: 1fr;
-          gap: 24px;
+          gap: 8px;
+          align-items: start;
         }
-        .product-panel {
-          margin-top: 48px;
-          grid-template-columns: 1fr;
-          padding: 36px 28px;
-          gap: 40px;
-          min-height: auto;
-        }
-        .pouch-card {
-          width: 180px;
-          height: 250px;
-          padding: 18px;
-        }
-        .how-it-works {
-          padding-top: 72px;
-          padding-bottom: 160px;
-        }
-        .how-photo-wrap,
-        .purity-photo-wrap {
-          height: 430px;
-          margin-top: 48px;
-        }
+
         .community-pair {
-          margin-top: -80px;
+          margin-top: -56px;
         }
-        .mission-section {
-          padding-top: 80px;
-          padding-bottom: 80px;
+
+        .standards-section {
+          padding-bottom: 104px;
         }
-        .research-card {
-          margin-top: 48px;
-          min-height: auto;
-          padding: 30px;
-        }
-        .research-heading {
-          font-size: 28px;
-          line-height: 32px;
-        }
-        .research-bottom {
+
+        .footer-inner {
           flex-direction: column;
           align-items: flex-start;
         }
-        .research-press {
-          text-align: left;
+      }
+
+      /* Responsive: <= 560px */
+      @media (max-width: 560px) {
+        .photo-pair-grid {
+          grid-template-columns: 1fr;
         }
-        .vets-section {
-          padding-bottom: 80px;
+
+        .lifestyle-pair .photo-frame,
+        .community-pair .photo-frame {
+          aspect-ratio: 4 / 4.2;
         }
-        .vet-card .photo-frame {
-          height: 250px;
+
+        .dog-profile {
+          grid-template-columns: 1fr;
         }
-        .vet-name {
-          font-size: 24px;
-          line-height: 28px;
+
+        .dog-portrait {
+          aspect-ratio: 4 / 4.2;
         }
-        .purity-section {
-          padding-top: 72px;
-          padding-bottom: 72px;
-        }
-        .site-footer {
-          padding-top: 72px;
-        }
-        .footer-call {
-          font-size: 35px;
-          line-height: 39px;
-        }
-        .footer-signup {
-          margin: 80px 0 0;
-        }
-        .signup-form {
+
+        .hero-actions {
           flex-direction: column;
           align-items: stretch;
         }
-        .footer-links {
-          margin-top: 64px;
-          gap: 24px;
+
+        .hero-actions .pill-btn,
+        .hero-actions .link-underline {
+          justify-content: center;
         }
       }
-      /* Responsive: 500px and below */
-      @media (max-width: 500px) {
-        .photo-pair-grid,
-        .vets-grid {
-          grid-template-columns: 1fr;
-        }
-        .lifestyle-pair .photo-frame,
-        .community-pair .photo-frame {
-          height: 470px;
-        }
-        .product-item {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-        .product-info {
-          max-width: 100%;
-        }
-      }
+
       /* Reduced Motion */
       @media (prefers-reduced-motion: reduce) {
         *,
@@ -792,286 +1196,775 @@
           transition-duration: 0.01ms !important;
           scroll-behavior: auto !important;
         }
-        .hero-img,
-        .hero-word-text,
-        .hero-cta,
-        .js-ready .reveal-wipe,
-        .js-ready .product-panel,
-        .js-ready .pouch-rise,
-        .js-ready .purity-settle img {
+
+        .js-io-fallback .scroll-reveal {
           opacity: 1 !important;
           transform: none !important;
-          clip-path: none !important;
-          letter-spacing: -12px !important;
-        }
-        .pill-btn {
-          transition: background-color 150ms ease !important;
-        }
-        .email-input {
-          transition: box-shadow 150ms ease !important;
         }
       }
     </style>
   </head>
   <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
     <!-- Header -->
     <header class="site-header">
-      <a href="#" class="wordmark">PETS</a>
-      <nav class="header-nav" aria-label="Primary">
-        <a href="#mission" class="link-underline nav-about">About</a>
-        <a href="#longevity" class="link-underline" id="cart-link">Cart (0)</a>
-        <a href="#longevity" class="pill-btn pill-btn--header">Shop Now</a>
+      <div class="container header-inner">
+        <a href="#" class="wordmark">Sachin Chauhan</a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="#our-dogs" class="link-underline">Our Dogs</a></li>
+            <li><a href="#standards" class="link-underline">Standards</a></li>
+            <li><a href="#litters" class="link-underline">Litters</a></li>
+            <li><a href="#contact" class="link-underline">Contact</a></li>
+            <li><a href="#contact" class="pill-btn pill-btn--header">Inquire Now</a></li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open menu"
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="8" x2="21" y2="8"></line>
+            <line x1="3" y1="16" x2="21" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" hidden>
+        <ul class="mobile-nav-list">
+          <li><a href="#our-dogs">Our Dogs</a></li>
+          <li><a href="#standards">Standards</a></li>
+          <li><a href="#litters">Litters</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" class="pill-btn pill-btn--primary">Inquire About a Puppy</a></li>
+        </ul>
       </nav>
     </header>
+
     <main>
       <!-- Hero -->
-      <section class="hero" aria-label="Hero">
-        <img class="hero-img" data-img="0" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/0.jpg" alt="White dog with large floppy brown patches sitting in profile facing left on a soft pale blue studio ground">
-        <div class="hero-word" aria-hidden="false">
-          <h1 class="hero-word-text" id="hero-wellness">Wellness</h1>
+      <section class="hero">
+        <div class="hero-media">
+          <img
+            class="hero-img"
+            src="images/hero-dog.jpg"
+            alt="Calm light cream-golden Retriever seated in profile against a soft pale blue studio backdrop"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="async"
+          >
         </div>
-        <div class="hero-cta">
-          <p class="hero-caption">Supports calm, comfort, and confidence.</p>
-          <a href="#longevity" class="pill-btn pill-btn--hero">Shop Now</a>
+        <div class="container hero-content">
+          <div class="hero-copy-block">
+            <h1 class="hero-title" id="main-content" tabindex="-1">Calm companions, raised at home.</h1>
+            <p class="hero-lead">
+              Sachin Chauhan runs a small, family-based breeding program dedicated to gentle temperament, indoor socialization, and thoughtful lifelong placements.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="pill-btn pill-btn--primary">Inquire About a Puppy</a>
+              <a href="#litters" class="link-underline">View Upcoming Litters</a>
+            </div>
+          </div>
         </div>
       </section>
-      <!-- Lifestyle Pair -->
+
+      <!-- Lifestyle Editorial Pair -->
       <section class="lifestyle-pair">
         <div class="container">
           <div class="photo-pair-grid">
-            <div class="photo-frame reveal-wipe">
-              <img data-img="1" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/1.jpg" alt="Woman in a pale ribbed sleeveless top holding a brown-and-white dog close to her chest against a bright blue sky">
+            <div class="photo-frame scroll-reveal">
+              <img
+                src="images/lifestyle-pair-1.jpg"
+                alt="Smiling woman in a white linen shirt holding a cream-golden puppy outdoors against a soft morning sky"
+                width="864"
+                height="1152"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
-            <div class="photo-frame reveal-wipe reveal-wipe--delay">
-              <img data-img="2" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/2.jpg" alt="Close crop of a white dog's head and floppy ear behind a translucent pale blue rectangular supplement container">
+            <div class="photo-frame scroll-reveal">
+              <img
+                src="images/lifestyle-pair-2.jpg"
+                alt="Two calm cream-golden puppies resting together on a sunlit linen blanket by a window"
+                width="864"
+                height="1152"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
           </div>
         </div>
       </section>
-      <!-- Longevity Essentials -->
-      <section class="longevity-section" id="longevity">
+
+      <!-- Our Dogs & Breeding Program -->
+      <section class="dogs-section" id="our-dogs">
         <div class="container">
-          <div class="longevity-header">
-            <h2 class="section-heading">Longevity<br>Essentials</h2>
-            <p class="longevity-copy">
-              Targeted support for happier, healthier dogs. Our formulas help dogs feel their best — from calming anxiety to supporting long-term wellness.
+          <div class="section-header-split">
+            <h2 class="section-heading">Our Dogs &amp;<br>Breeding Program</h2>
+            <p class="section-lead">
+              We focus on small, intentional litters of [Primary Breed — e.g., Golden Retrievers]. Every parent dog lives in our home as a family companion first, chosen for steady nerves, sound structure, and affectionate nature.
             </p>
           </div>
-          <div class="product-panel" id="product-panel">
-            <article class="product-item">
-              <div class="pouch-card pouch-card--lavender">
-                <img class="pouch-img pouch-rise" data-img="3" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/3.webp" alt="Complete WellBeing Peptides lavender resealable pouch cutout with PETS mark and pale blue dog silhouette">
+
+          <div class="program-panel scroll-reveal">
+            <article class="dog-profile">
+              <div class="dog-portrait">
+                <img
+                  src="images/dog-dam.jpg"
+                  alt="Adult female light cream-golden Retriever seated calmly on a sunlit garden lawn"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  decoding="async"
+                >
               </div>
-              <div class="product-info">
-                <h3 class="product-name">Complete WellBeing Peptides</h3>
-                <p class="product-price">$60.00</p>
-                <p class="product-desc">Supports overall health and vitality with a blend of powerful peptides for longevity.</p>
+              <div class="dog-info">
+                <p class="dog-role">Dam · Female</p>
+                <h3 class="dog-name">[Dam Name]</h3>
+                <p class="dog-breed">[Breed — e.g., English Cream Golden Retriever]</p>
+                <p class="dog-desc">
+                  Gentle, attentive house companion with an easygoing disposition around children, guests, and everyday household life.
+                </p>
+                <p class="dog-meta">Born [Year] · [Weight / Coat] · [Registry]</p>
               </div>
             </article>
-            <article class="product-item product-item--right">
-              <div class="pouch-card pouch-card--panel">
-                <img class="pouch-img pouch-rise pouch-rise--delay" data-img="4" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/4.webp" alt="Anxiety Relief Peptides powder blue resealable pouch cutout with PETS mark and white dog silhouette">
+
+            <article class="dog-profile">
+              <div class="dog-portrait">
+                <img
+                  src="images/dog-sire.jpg"
+                  alt="Adult male honey-cream Golden Retriever seated beside sunlit stone garden steps"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  decoding="async"
+                >
               </div>
-              <div class="product-info">
-                <h3 class="product-name">Anxiety Relief Peptides</h3>
-                <p class="product-price">$60.00</p>
-                <p class="product-desc">Helps reduce stress and promote relaxation for dogs experiencing anxiety.</p>
+              <div class="dog-info">
+                <p class="dog-role">Sire · Male</p>
+                <h3 class="dog-name">[Sire Name]</h3>
+                <p class="dog-breed">[Breed — e.g., Golden Retriever]</p>
+                <p class="dog-desc">
+                  Balanced, confident temperament with strong recall and calm focus outdoors, paired with a relaxed, affectionate indoor demeanor.
+                </p>
+                <p class="dog-meta">Born [Year] · [Weight / Coat] · [Registry]</p>
               </div>
             </article>
           </div>
         </div>
       </section>
-      <!-- How it Works -->
-      <section class="how-it-works">
+
+      <!-- How We Raise Our Puppies / Breeding Standards -->
+      <section class="standards-section" id="standards">
         <div class="container">
-          <h2 class="section-heading">How it Works</h2>
-          <div class="photo-frame how-photo-wrap" id="how-photo-wrap">
-            <img id="how-photo-img" data-img="5" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/5.jpg" alt="Smiling woman in a white T-shirt and blue jeans sitting on a woven rope chair with a black-and-tan dog resting against her">
+          <div class="section-header-split">
+            <h2 class="section-heading">How We Raise<br>Our Puppies</h2>
+            <p class="section-lead">
+              The first eight weeks shape how a puppy meets the world. Every litter raised by Sachin Chauhan grows up inside our living space with calm daily routines and gradual exposure to home life.
+            </p>
           </div>
+
+          <div class="photo-frame standards-photo-wrap scroll-reveal">
+            <img
+              src="images/standards-home.jpg"
+              alt="Mother Golden Retriever resting calmly on a woven rug in a sunlit living room beside three young puppies on a knit blanket"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+
+          <ul class="standards-list" role="list">
+            <li class="standard-item">
+              <h3 class="standard-title">Raised Inside the Home</h3>
+              <p class="standard-body">
+                Puppies grow up in our family room rather than separate kennel runs, getting comfortable with household voices, gentle handling, and rest schedules from the start.
+              </p>
+            </li>
+            <li class="standard-item">
+              <h3 class="standard-title">Temperament-First Matching</h3>
+              <p class="standard-body">
+                We observe each puppy's energy, curiosity, and sensitivity as they develop, then match families based on lifestyle and household rhythm rather than color alone.
+              </p>
+            </li>
+            <li class="standard-item">
+              <h3 class="standard-title">Ongoing Breeder Support</h3>
+              <p class="standard-body">
+                Every puppy leaves with a familiar scent blanket, routine notes, and a direct line back to us for guidance throughout their transition and adult years.
+              </p>
+            </li>
+          </ul>
         </div>
       </section>
-      <!-- Community Pair -->
+
+      <!-- Community / Family Moments Pair -->
       <section class="community-pair">
         <div class="container">
           <div class="photo-pair-grid">
-            <div class="photo-frame">
-              <img data-img="6" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/6.jpg" alt="Two women sitting side by side on a bright wooden porch holding and resting with their dogs in warm daylight">
+            <div class="photo-frame scroll-reveal">
+              <img
+                src="images/community-1.jpg"
+                alt="Couple seated on sunny wooden porch steps gently petting their relaxed cream-golden dog"
+                width="864"
+                height="1152"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
-            <div class="photo-frame">
-              <img data-img="7" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/7.jpg" alt="Close crop of a translucent blue Anxiety Relief container resting on a blue surface with a dog's brown nose pressed gently against it">
+            <div class="photo-frame scroll-reveal">
+              <img
+                src="images/community-2.jpg"
+                alt="Curious young cream-golden puppy sitting on a sunlit garden stepping-stone path looking toward the camera"
+                width="864"
+                height="1152"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
           </div>
         </div>
       </section>
-      <!-- Our Mission -->
-      <section class="mission-section" id="mission">
+
+      <!-- Upcoming Litters & Waitlist -->
+      <section class="litters-section" id="litters">
         <div class="container">
-          <h2 class="section-heading">Our Mission</h2>
-          <div class="research-card">
-            <div>
-              <h3 class="research-heading">Backed by Advanced Research</h3>
-              <p class="research-lead">
-                Our formulations combine scientifically advanced peptides with natural botanicals to support your dog's health.
+          <div class="section-header-split">
+            <h2 class="section-heading">Upcoming Litters<br>&amp; Waitlist</h2>
+            <p class="section-lead">
+              Because we plan only a small number of litters each year, most puppies are placed with families who introduce themselves ahead of time.
+            </p>
+          </div>
+
+          <ul class="litter-schedule" role="list">
+            <li class="litter-row">
+              <span class="litter-season">[Season &amp; Year — e.g., Spring 2027]</span>
+              <span class="litter-pairing">[Breed / Pairing — e.g., Dam Name × Sire Name]</span>
+              <span class="status-tag">Waitlist Open</span>
+            </li>
+            <li class="litter-row">
+              <span class="litter-season">[Season &amp; Year — e.g., Autumn 2027]</span>
+              <span class="litter-pairing">[Breed / Pairing — Planned Litter]</span>
+              <span class="status-tag">Inquiries Welcome</span>
+            </li>
+          </ul>
+
+          <div class="waitlist-card scroll-reveal">
+            <div class="waitlist-card-header">
+              <h3 class="waitlist-heading">How Puppy Placement Works</h3>
+              <p class="waitlist-intro">
+                We do not sell puppies through an online cart. Every placement begins with getting to know your family and answering your questions openly.
               </p>
             </div>
-            <div class="research-bottom">
-              <div>
-                <p class="research-body">
-                  We use only the highest-quality ingredients, carefully selected for their proven benefits. Each product is crafted to help your dog live a healthier, more vibrant life.
+
+            <ol class="process-steps" role="list">
+              <li class="process-step">
+                <h4 class="process-step-title">Share your inquiry</h4>
+                <p class="process-step-desc">
+                  Tell us about your household, daily routine, and preferred timeframe using the inquiry form below.
                 </p>
-                <div class="research-cta">
-                  <a href="#purity" class="pill-btn pill-btn--white">Learn More</a>
-                </div>
-              </div>
-              <div class="research-press">
-                <p class="press-label">AS SEEN ON</p>
-                <p class="press-name">Live Science</p>
-              </div>
+              </li>
+              <li class="process-step">
+                <h4 class="process-step-title">Personal conversation</h4>
+                <p class="process-step-desc">
+                  We follow up directly by phone or message to talk through breed traits, expectations, and upcoming litter timing.
+                </p>
+              </li>
+              <li class="process-step">
+                <h4 class="process-step-title">Updates to go-home day</h4>
+                <p class="process-step-desc">
+                  Confirmed waitlist families receive photo updates as puppies grow and arrange pickup once puppies are ready for home life.
+                </p>
+              </li>
+            </ol>
+
+            <div class="waitlist-cta">
+              <a href="#contact" class="pill-btn pill-btn--white">Join the Inquiry List</a>
             </div>
           </div>
         </div>
       </section>
-      <!-- Veterinarians -->
-      <section class="vets-section">
+
+      <!-- Contact & Puppy Inquiry -->
+      <section class="contact-section" id="contact">
         <div class="container">
-          <div class="vets-grid">
-            <article class="vet-card">
-              <div class="photo-frame photo-frame--vet">
-                <img data-img="9" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/8.jpg" alt="Dr. Sarah Thompson, DVM, smiling woman in a white coat with a stethoscope seated in a warmly lit clinic office">
+          <div class="contact-grid">
+            <!-- EDITABLE CONTACT DETAILS: Replace bracketed values and tel:/mailto: hrefs with your real info -->
+            <div>
+              <h2 class="section-heading">Get in Touch with<br>Sachin Chauhan</h2>
+              <p class="contact-intro">
+                Whether you are ready to join an upcoming waitlist or still deciding if our breed fits your family, we are always glad to hear from you.
+              </p>
+
+              <dl class="contact-list">
+                <div class="contact-row">
+                  <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z"></path>
+                    <circle cx="12" cy="10" r="2.5"></circle>
+                  </svg>
+                  <div>
+                    <dt>Location</dt>
+                    <dd>[City, State / Region]</dd>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path>
+                  </svg>
+                  <div>
+                    <dt>Phone / WhatsApp</dt>
+                    <dd><a href="tel:+10000000000">[+1 (000) 000-0000]</a></dd>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="m4 7 8 6 8-6"></path>
+                  </svg>
+                  <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:hello@sachinchauhan.example">[hello@sachinchauhan.example]</a></dd>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                  </svg>
+                  <div>
+                    <dt>Calls &amp; Visits</dt>
+                    <dd>[By appointment · e.g., Tue–Sat, 10:00–17:00]</dd>
+                  </div>
+                </div>
+              </dl>
+
+              <p class="placeholder-note">
+                Bracketed details like [Breed], [Dam Name], and [City, State] are placeholders ready to replace with your final kennel information.
+              </p>
+            </div>
+
+            <!-- Puppy Inquiry & Waitlist Form -->
+            <div class="inquiry-surface">
+              <h3 class="inquiry-form-heading" id="inquiry-form-title">Puppy Inquiry &amp; Waitlist</h3>
+              <p class="inquiry-form-note">Fields marked with <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+
+              <form
+                class="inquiry-form"
+                id="inquiry-form"
+                aria-labelledby="inquiry-form-title"
+                method="POST"
+                novalidate
+              >
+                <div class="field">
+                  <label for="inq-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="inq-name"
+                    name="full_name"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    data-error="inq-name-error"
+                  >
+                  <div id="inq-name-error" class="error-msg">
+                    <svg role="img" aria-label="Error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span>Please enter your full name.</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="inq-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+                  <span id="inq-email-hint" class="field-hint">Format: you@example.com</span>
+                  <input
+                    type="email"
+                    id="inq-email"
+                    name="email"
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    required
+                    aria-describedby="inq-email-hint"
+                    data-error="inq-email-error"
+                  >
+                  <div id="inq-email-error" class="error-msg">
+                    <svg role="img" aria-label="Error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span>Enter a valid email address in the format you@example.com.</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="inq-phone">Phone or WhatsApp</label>
+                  <span id="inq-phone-hint" class="field-hint">Optional — include country code if calling internationally.</span>
+                  <input
+                    type="tel"
+                    id="inq-phone"
+                    name="phone"
+                    autocomplete="tel"
+                    enterkeyhint="next"
+                    aria-describedby="inq-phone-hint"
+                  >
+                </div>
+
+                <fieldset class="timing-fieldset">
+                  <legend class="field-legend">Preferred timeframe</legend>
+                  <div class="radio-group">
+                    <div class="radio-option">
+                      <input type="radio" id="timing-next" name="timing" value="Next available litter" checked>
+                      <label for="timing-next">Next available litter</label>
+                    </div>
+                    <div class="radio-option">
+                      <input type="radio" id="timing-year" name="timing" value="Within 6–12 months">
+                      <label for="timing-year">Within 6–12 months</label>
+                    </div>
+                    <div class="radio-option">
+                      <input type="radio" id="timing-info" name="timing" value="Just learning and have questions">
+                      <label for="timing-info">Just learning and have questions</label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="inq-message">About your home &amp; lifestyle <span class="required-mark" aria-hidden="true">*</span></label>
+                  <span id="inq-message-hint" class="field-hint">Share your household, other pets, or any questions you have.</span>
+                  <textarea
+                    id="inq-message"
+                    name="message"
+                    rows="4"
+                    required
+                    minlength="10"
+                    maxlength="2000"
+                    aria-describedby="inq-message-hint"
+                    data-error="inq-message-error"
+                  ></textarea>
+                  <div id="inq-message-error" class="error-msg">
+                    <svg role="img" aria-label="Error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span>Please write at least 10 characters about your home or question.</span>
+                  </div>
+                </div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="pill-btn pill-btn--primary" id="inquiry-submit">Prepare Puppy Inquiry</button>
+                </div>
+              </form>
+
+              <div class="inquiry-confirmation" id="inquiry-confirmation" role="status" aria-live="polite" hidden>
+                <p class="confirmation-title" id="confirmation-heading" tabindex="-1">Your inquiry is ready to send</p>
+                <p class="confirmation-body" id="confirmation-summary"></p>
+                <div class="confirmation-actions">
+                  <a href="#" class="pill-btn pill-btn--primary" id="mailto-btn">Open in Email App</a>
+                  <button type="button" class="pill-btn pill-btn--secondary" id="copy-inquiry-btn">Copy Inquiry Text</button>
+                  <button type="button" class="pill-btn pill-btn--secondary" id="reset-inquiry-btn">Edit Inquiry</button>
+                </div>
               </div>
-              <h3 class="vet-name">Dr. Sarah Thompson, DVM</h3>
-              <p class="vet-role">Senior Veterinary Specialist</p>
-            </article>
-            <article class="vet-card">
-              <div class="photo-frame photo-frame--vet">
-                <img data-img="10" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/9.jpg" alt="Dr. Michael Chen, DVM, smiling man with glasses in a white coat with a stethoscope in a bright clinic interior">
-              </div>
-              <h3 class="vet-name">Dr. Michael Chen, DVM</h3>
-              <p class="vet-role">Veterinary Researcher</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <!-- Tested for Purity -->
-      <section class="purity-section" id="purity">
-        <div class="container">
-          <h2 class="section-heading">Tested for Purity</h2>
-          <p class="purity-copy">
-            Every product is rigorously tested to ensure purity, potency, and safety. We meet the highest standards in peptide production, with batch-specific third-party testing to verify quality and consistency.
-          </p>
-          <div class="photo-frame photo-frame--purity purity-photo-wrap purity-settle" id="purity-photo">
-            <img data-img="11" src="https://tryjuice.ai/api/photos/73d63f58-f826-4a6c-9147-d382377e5237/10.jpg" alt="Close-up of a laboratory microscope's white, blue and black arm, eyepiece and circular lens against a pale blue background">
+            </div>
           </div>
         </div>
       </section>
     </main>
+
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container">
-        <h2 class="footer-call">Give your dog the gift of<br>longer, happier life.</h2>
-        <p class="footer-sub">Shop our Complete WellBeing and Anxiety Relief Peptides today.</p>
-        <div class="footer-signup">
-          <p class="signup-label">Get 10% off your first order</p>
-          <form class="signup-form" id="signup-form" novalidate>
-            <input type="email" class="email-input" id="email-input" placeholder="Enter your email" aria-label="Enter your email" required>
-            <button type="submit" class="pill-btn pill-btn--subscribe" id="subscribe-btn">Subscribe</button>
-          </form>
+        <div class="footer-inner">
+          <a href="#" class="wordmark">Sachin Chauhan</a>
+          <nav aria-label="Footer">
+            <ul class="footer-links">
+              <li><a href="#our-dogs" class="link-underline">Our Dogs</a></li>
+              <li><a href="#standards" class="link-underline">Standards</a></li>
+              <li><a href="#litters" class="link-underline">Litters</a></li>
+              <li><a href="#contact" class="link-underline">Contact</a></li>
+            </ul>
+          </nav>
+          <p class="footer-copy">© 2026 Sachin Chauhan. All rights reserved.</p>
         </div>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="#" class="wordmark">PETS</a>
-          <a href="#mission" class="link-underline">About</a>
-          <a href="#signup-form" class="link-underline">Contact</a>
-          <a href="#purity" class="link-underline">FAQ</a>
-          <a href="#" class="link-underline">Privacy</a>
-          <a href="#" class="link-underline">Terms</a>
-        </nav>
-        <p class="footer-copy">© 2025 Pets. All rights reserved.</p>
       </div>
     </footer>
+
     <script>
-      (function() {
-        try {
-          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          // Enable scroll-reveal initial states only when JS is running and motion is allowed
-          if (!prefersReduced) {
-            document.documentElement.classList.add('js-ready');
-          }
-          // IntersectionObserver for scroll reveals
-          if (!prefersReduced && 'IntersectionObserver' in window) {
-            var revealTargets = document.querySelectorAll('.reveal-wipe, #product-panel, #purity-photo');
-            var observer = new IntersectionObserver(function(entries, obs) {
-              entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  obs.unobserve(entry.target);
-                }
-              });
-            }, {
-              threshold: 0.15
+      (function () {
+        'use strict';
+
+        // UPDATE THIS EMAIL once your real kennel email address is ready
+        var CONTACT_EMAIL = 'hello@sachinchauhan.example';
+
+        // 1. Mobile navigation drawer toggle
+        var menuToggle = document.getElementById('menu-toggle');
+        var mobileNav = document.getElementById('mobile-nav');
+        if (menuToggle && mobileNav) {
+          var setMenuOpen = function (open) {
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            mobileNav.setAttribute('data-open', open ? 'true' : 'false');
+            mobileNav.hidden = !open;
+          };
+
+          menuToggle.addEventListener('click', function () {
+            var isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            setMenuOpen(!isOpen);
+          });
+
+          mobileNav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              setMenuOpen(false);
             });
-            revealTargets.forEach(function(el) {
-              observer.observe(el);
-            });
-          } else {
-            document.querySelectorAll('.reveal-wipe, #product-panel, #purity-photo').forEach(function(el) {
-              el.classList.add('is-visible');
-            });
-          }
-          // Signature scroll parallax for "Wellness" (travels at ~80% of page speed)
-          // and linear 60px drift for "How it Works" photograph
-          if (!prefersReduced) {
-            var heroWellness = document.getElementById('hero-wellness');
-            var howWrap = document.getElementById('how-photo-wrap');
-            var howImg = document.getElementById('how-photo-img');
-            var ticking = false;
-            function onScroll() {
-              if (!ticking) {
-                window.requestAnimationFrame(function() {
-                  var scrollY = window.scrollY || window.pageYOffset;
-                  // Hero "Wellness" moves at 80% of page scroll speed (+20% downward offset)
-                  if (heroWellness && scrollY < 900) {
-                    var offset = Math.round(scrollY * 0.2 * 10) / 10;
-                    heroWellness.style.transform = 'translate3d(0, ' + offset + 'px, 0)';
-                  }
-                  // How it Works photo drifts ~60px linearly across its viewport passage
-                  if (howWrap && howImg) {
-                    var rect = howWrap.getBoundingClientRect();
-                    var vh = window.innerHeight || 800;
-                    if (rect.bottom > 0 && rect.top < vh) {
-                      var progress = (vh - rect.top) / (vh + rect.height);
-                      var clamped = Math.max(0, Math.min(1, progress));
-                      var drift = (clamped - 0.5) * 60;
-                      howImg.style.transform = 'translate3d(0, ' + drift.toFixed(1) + 'px, 0)';
-                    }
-                  }
-                  ticking = false;
-                });
-                ticking = true;
-              }
+          });
+
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+              setMenuOpen(false);
+              menuToggle.focus();
             }
-            window.addEventListener('scroll', onScroll, {
-              passive: true
-            });
-            onScroll();
-          }
-          // Gentle newsletter form feedback
-          var form = document.getElementById('signup-form');
-          var emailInput = document.getElementById('email-input');
-          var subscribeBtn = document.getElementById('subscribe-btn');
-          if (form && emailInput && subscribeBtn) {
-            form.addEventListener('submit', function(e) {
-              e.preventDefault();
-              if (emailInput.value.trim()) {
-                subscribeBtn.textContent = 'Subscribed';
-                emailInput.value = '';
-              } else {
-                emailInput.focus();
+          });
+        }
+
+        // 2. Scroll reveal fallback for browsers without native CSS view() scroll-driven animations
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var supportsViewTimeline = window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+        if (!prefersReduced && !supportsViewTimeline && 'IntersectionObserver' in window) {
+          document.documentElement.classList.add('js-io-fallback');
+          var targets = document.querySelectorAll('.scroll-reveal');
+          var observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
               }
             });
+          }, { threshold: 0.12 });
+          targets.forEach(function (el) { observer.observe(el); });
+        }
+
+        // 3. Accessible :user-invalid ARIA synchronization + fallback
+        var form = document.getElementById('inquiry-form');
+        var confirmation = document.getElementById('inquiry-confirmation');
+        var confirmationHeading = document.getElementById('confirmation-heading');
+        var confirmationSummary = document.getElementById('confirmation-summary');
+        var mailtoBtn = document.getElementById('mailto-btn');
+        var copyBtn = document.getElementById('copy-inquiry-btn');
+        var resetBtn = document.getElementById('reset-inquiry-btn');
+
+        if (!form) return;
+
+        var supportsUserInvalid = window.CSS && CSS.supports && CSS.supports('selector(:user-invalid)');
+        var dirtyState = new WeakMap();
+        var flagged = new WeakSet();
+        var announced = new WeakSet();
+        var announceTimer = null;
+        var announcedField = null;
+        var lastFormattedBody = '';
+
+        var announcer = document.createElement('div');
+        announcer.setAttribute('aria-live', 'polite');
+        announcer.className = 'visually-hidden';
+        document.body.appendChild(announcer);
+
+        var linkError = function (el, shown) {
+          var errorId = el.dataset.error;
+          if (!errorId) return;
+          var ids = (el.getAttribute('aria-describedby') || '')
+            .split(/\s+/)
+            .filter(function (id) { return id && id !== errorId; });
+          if (shown) ids.push(errorId);
+          if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+          else el.removeAttribute('aria-describedby');
+        };
+
+        var spokenText = function (node) {
+          var copy = node.cloneNode(true);
+          copy.querySelectorAll('[aria-hidden="true"]').forEach(function (n) { n.remove(); });
+          copy.querySelectorAll('[role="img"][aria-label]').forEach(function (n) {
+            n.replaceWith(n.getAttribute('aria-label') + ': ');
+          });
+          return copy.textContent.replace(/\s+/g, ' ').trim();
+        };
+
+        var announceError = function (el) {
+          var errorEl = el.dataset.error && document.getElementById(el.dataset.error);
+          if (!errorEl) return;
+          var label = el.labels && el.labels[0] ? spokenText(el.labels[0]) + ': ' : '';
+          clearTimeout(announceTimer);
+          announcer.textContent = '';
+          announcedField = el;
+          announceTimer = setTimeout(function () {
+            announcer.textContent = label + spokenText(errorEl);
+          }, 450);
+        };
+
+        var isFieldInvalid = function (el) {
+          if (supportsUserInvalid) {
+            return el.matches(':user-invalid') || el.classList.contains('user-invalid-fallback');
           }
-        } catch (err) {
-          // Ensure page remains completely visible if anything fails
-          document.documentElement.classList.remove('js-ready');
+          return el.classList.contains('user-invalid-fallback');
+        };
+
+        var syncAria = function (el, shouldAnnounce) {
+          if (!el || !el.matches || !el.matches('input, select, textarea') || el.type === 'radio') return;
+          var invalid = isFieldInvalid(el);
+          if (invalid) {
+            if (shouldAnnounce && !announced.has(el)) {
+              announceError(el);
+              announced.add(el);
+            }
+            el.setAttribute('aria-invalid', 'true');
+            linkError(el, true);
+            flagged.add(el);
+          } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
+            flagged.delete(el);
+            announced.delete(el);
+            if (announcedField === el) {
+              clearTimeout(announceTimer);
+              announcer.textContent = '';
+            }
+          }
+        };
+
+        var validateFieldFallback = function (el, forceShow) {
+          if (!el || !el.validity || el.type === 'radio') return;
+          var valid = el.validity.valid;
+          if (forceShow || !supportsUserInvalid) {
+            el.classList.toggle('user-invalid-fallback', !valid);
+            el.classList.toggle('user-valid-fallback', valid && el.value.trim().length > 0);
+          } else if (valid) {
+            el.classList.remove('user-invalid-fallback');
+          }
+        };
+
+        var controls = Array.prototype.slice.call(form.querySelectorAll('input:not([type="radio"]), textarea'));
+        controls.forEach(function (el) {
+          el.setAttribute('aria-invalid', 'false');
+        });
+
+        form.addEventListener('blur', function (e) {
+          var el = e.target;
+          if (!el.matches || !el.matches('input:not([type="radio"]), textarea')) return;
+          var state = dirtyState.get(el) || { interacted: false, blurred: false };
+          state.blurred = true;
+          dirtyState.set(el, state);
+          if (state.interacted) {
+            validateFieldFallback(el, false);
+            syncAria(el, true);
+          }
+        }, true);
+
+        form.addEventListener('input', function (e) {
+          var el = e.target;
+          if (!el.matches || !el.matches('input:not([type="radio"]), textarea')) return;
+          var state = dirtyState.get(el) || { interacted: false, blurred: false };
+          state.interacted = true;
+          dirtyState.set(el, state);
+          if (state.blurred || el.classList.contains('user-invalid-fallback')) {
+            validateFieldFallback(el, el.classList.contains('user-invalid-fallback'));
+            syncAria(el, false);
+          }
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var firstInvalid = null;
+
+          controls.forEach(function (el) {
+            el.value = el.value.trim();
+            var valid = el.validity.valid;
+            if (!valid) {
+              dirtyState.set(el, { interacted: true, blurred: true });
+              validateFieldFallback(el, true);
+              announced.add(el);
+              syncAria(el, false);
+              if (!firstInvalid) firstInvalid = el;
+            } else {
+              el.classList.remove('user-invalid-fallback');
+              syncAria(el, false);
+            }
+          });
+
+          if (firstInvalid) {
+            firstInvalid.focus();
+            return;
+          }
+
+          var data = new FormData(form);
+          var name = data.get('full_name') || '';
+          var email = data.get('email') || '';
+          var phone = data.get('phone') || 'Not provided';
+          var timing = data.get('timing') || 'Next available litter';
+          var message = data.get('message') || '';
+
+          lastFormattedBody = [
+            'Puppy Inquiry for Sachin Chauhan',
+            '',
+            'Name: ' + name,
+            'Email: ' + email,
+            'Phone / WhatsApp: ' + phone,
+            'Preferred timeframe: ' + timing,
+            '',
+            'About our home & lifestyle:',
+            message
+          ].join('\n');
+
+          if (mailtoBtn) {
+            var subject = encodeURIComponent('Puppy Inquiry — ' + name);
+            var body = encodeURIComponent(lastFormattedBody);
+            mailtoBtn.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
+          }
+
+          if (confirmationSummary) {
+            confirmationSummary.textContent =
+              'Thank you, ' + name + '. Because this static page does not connect to a mail server yet, click "Open in Email App" or copy your inquiry details below to send directly to Sachin Chauhan.';
+          }
+
+          form.hidden = true;
+          confirmation.hidden = false;
+          if (confirmationHeading) confirmationHeading.focus();
+        });
+
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            if (!lastFormattedBody || !navigator.clipboard) return;
+            navigator.clipboard.writeText(lastFormattedBody).then(function () {
+              copyBtn.textContent = 'Copied to Clipboard';
+              setTimeout(function () {
+                copyBtn.textContent = 'Copy Inquiry Text';
+              }, 2400);
+            });
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            confirmation.hidden = true;
+            form.hidden = false;
+            var nameField = document.getElementById('inq-name');
+            if (nameField) nameField.focus();
+          });
         }
       })();
     </script>
