@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome search and AI answer crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://turtlestrades.github.io/tatina-breeding/sitemap.xml

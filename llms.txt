@@ -1,0 +1,31 @@
+# Sachin Chauhan — Home-Raised Dog Breeder
+
+> Small, family-based dog breeding program focused on calm temperament, indoor socialization, and thoughtful lifelong puppy placement.
+
+- Website: https://turtlestrades.github.io/tatina-breeding/
+- Breed focus: [Primary Breed — e.g., Golden Retrievers]
+- Location: [City, State / Region]
+- Phone / WhatsApp: [+1 (000) 000-0000]
+- Email: [hello@sachinchauhan.example]
+- Visiting hours: [By appointment — e.g., Tue–Sat, 10:00–17:00]
+
+## Program Overview
+
+- **Home-raised litters:** Parent dogs live indoors as family companions, and every litter is born and raised inside the family living space rather than commercial kennel runs.
+- **Temperament-first matching:** Puppies are matched with families based on daily routine, household environment, and puppy temperament rather than first-come online checkout.
+- **No online shop or cart:** Every placement starts with a direct inquiry and personal conversation.
+- **Ongoing breeder support:** Families receive transition notes, a familiar scent blanket, and direct guidance from Sachin Chauhan beyond pickup.
+
+## Placement Process
+
+1. Submit a puppy inquiry via the contact section on the website (https://turtlestrades.github.io/tatina-breeding/#contact).
+2. Connect directly by phone or message to discuss breed fit, household routine, and upcoming litter timing.
+3. Receive regular photo updates on confirmed litters until pickup once puppies are ready for home life.
+
+## Key Sections
+
+- [Our Dogs & Breeding Program](https://turtlestrades.github.io/tatina-breeding/#our-dogs): Parent dog profiles and breed focus.
+- [How We Raise Our Puppies](https://turtlestrades.github.io/tatina-breeding/#standards): Indoor raising standards, temperament matching, and breeder support.
+- [Upcoming Litters & Waitlist](https://turtlestrades.github.io/tatina-breeding/#litters): Planned seasonal litters and 3-step placement workflow.
+- [Frequently Asked Questions](https://turtlestrades.github.io/tatina-breeding/#faq): Direct answers on breed, home-raising, waitlist, and visits.
+- [Contact & Puppy Inquiry](https://turtlestrades.github.io/tatina-breeding/#contact): Direct contact details and puppy inquiry form.
